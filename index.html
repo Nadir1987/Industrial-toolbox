@@ -3,9 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Industrial Maintenance Toolbox</title>
-<meta name="theme-color" content="#0f1b2d">
-<link rel="manifest" href="manifest.webmanifest">
+<title>Mantenimiento Toolbox</title>
 <meta name="theme-color" content="#0f172a">
 <style>
 :root{
@@ -48,7 +46,6 @@ textarea{width:min(100%,760px);height:96px}
 svg{width:100%;height:auto;display:block}
 .listen-dot{display:inline-block;width:10px;height:10px;border-radius:50%;background:#475569;margin-left:6px}
 .listen-dot.on{background:#22c55e;box-shadow:0 0 10px rgba(34,197,94,.7)}
-.pro-pill{color:var(--yellow);font-weight:bold}
 .cyl{position:relative;width:min(100%,560px);height:90px;border:2px solid #64748b;border-radius:14px;background:#111827;margin-top:12px;overflow:hidden}
 .cyl-ch-a,.cyl-ch-b{position:absolute;top:0;height:100%;transition:.35s ease}
 .cyl-ch-a{left:0;background:rgba(34,197,94,.22)}
@@ -61,7 +58,7 @@ svg{width:100%;height:auto;display:block}
 
 <div id="splash" class="splash">
   <div class="logo">⚙️</div>
-  <h1 style="margin:0">Industrial Maintenance Toolbox</h1>
+  <h1 style="margin:0">Mantenimiento Toolbox</h1>
   <div class="small">Industrial Maintenance Assistant</div>
   <div class="small" style="margin-top:8px">Desarrollado por Julio Elakdi</div>
 </div>
@@ -87,14 +84,6 @@ svg{width:100%;height:auto;display:block}
   </div>
 </div>
 
-<div id="proModal" class="modal" style="display:none">
-  <div class="modalbox">
-    <h2 id="proTitle">Versión Completa</h2>
-    <p id="proText">Esta función está disponible en la versión PRO.</p>
-    <button class="probtn" onclick="closePro()">OK</button>
-  </div>
-</div>
-
 <div class="lang">
   <button onclick="setLang('es')">ES</button>
   <button onclick="setLang('en')">EN</button>
@@ -103,8 +92,8 @@ svg{width:100%;height:auto;display:block}
 <div class="topbar">
   <div class="app-icon">⚙️</div>
   <div>
-    <span class="badge">FREE + PRO</span>
-    <div class="small">Versión v17 lista para Play Store</div>
+    <span class="badge">VERSIÓN COMPLETA</span>
+    <div class="small">Versión v26 · Todas las herramientas habilitadas</div>
   </div>
 </div>
 
@@ -121,7 +110,7 @@ svg{width:100%;height:auto;display:block}
 
 <div id="submenu"></div>
 <div id="content"></div>
-<div class="footer-note">Desarrollado por Julio Elakdi · Demo Free + Pro</div>
+<div class="footer-note">Desarrollado por Julio Elakdi · Versión completa y gratuita</div>
 
 <script>
 let lang = 'es';
@@ -135,7 +124,7 @@ const T = {
     termsP3:'Antes de intervenir cualquier equipo el usuario debe:',
     termsList:['Desenergizar completamente el sistema','Verificar ausencia de tensión','Utilizar instrumentos de medición adecuados','Aplicar normas de seguridad industrial','Usar EPP correspondiente','Confirmar bloqueo y etiquetado (LOTO)','Medir antes de tocar cualquier componente','Verificar descarga de capacitores o acumuladores si corresponde'],
     termsP4:'Al presionar Aceptar, reconocés que usás la aplicación bajo tu criterio técnico y responsabilidad profesional.',
-    accept:'Aceptar', proTitle:'Versión Completa', proText:'Esta función está disponible en la versión PRO.',
+    accept:'Aceptar',
     ask:'Consultar', speak:'Escuchar', dictate:'Dictar', noQuery:'Todavía no hay consulta.', notFound:'Consulta no encontrada en la base técnica.'
   },
   en: {
@@ -147,15 +136,13 @@ const T = {
     termsP3:'Before working on any equipment, the user must:',
     termsList:['Fully de-energize the system','Verify absence of voltage','Use proper measuring instruments','Apply industrial safety standards','Use the required PPE','Confirm lockout / tagout (LOTO)','Measure before touching any component','Verify discharge of capacitors or stored energy devices when applicable'],
     termsP4:'By pressing Accept, you acknowledge that you use this application under your own technical judgment and professional responsibility.',
-    accept:'Accept', proTitle:'PRO version', proText:'This feature is available in the PRO version.',
+    accept:'Accept',
     ask:'Ask', speak:'Listen', dictate:'Dictate', noQuery:'No query yet.', notFound:'Answer not found in the technical base.'
   }
 };
 
 setTimeout(()=>{ document.getElementById('splash').style.display='none'; document.getElementById('termsModal').style.display='flex'; }, 2000);
 function acceptTerms(){ document.getElementById('termsModal').style.display='none'; }
-function openPro(){ document.getElementById('proModal').style.display='flex'; }
-function closePro(){ document.getElementById('proModal').style.display='none'; }
 
 function applyLang(){
   const t=T[lang];
@@ -172,8 +159,6 @@ function applyLang(){
   document.getElementById('termsP3').innerText=t.termsP3;
   document.getElementById('termsP4').innerText=t.termsP4;
   document.getElementById('acceptBtn').innerText=t.accept;
-  document.getElementById('proTitle').innerText=t.proTitle;
-  document.getElementById('proText').innerText=t.proText;
   document.getElementById('termsList').innerHTML=t.termsList.map(x=>`<li>${x}</li>`).join('');
 }
 function setLang(l){ lang=l; applyLang(); }
@@ -187,15 +172,15 @@ function showMenu(menu){
     s.innerHTML=`<button onclick="motor()">Corriente motor</button>
     <button onclick="cable()">Cable trifásico</button>
     <button onclick="motorDiag()">Diagnóstico motor trifásico</button>
-    <button onclick="openPro()">Cable tierra <span class="pro-pill">PRO</span></button>
-    <button onclick="openPro()">Caída tensión <span class="pro-pill">PRO</span></button>`;
+    <button onclick="earthCable()">Cable tierra</button>
+    <button onclick="voltageDrop()">Caída tensión</button>`;
   }
   if(menu==='inyeccion'){
     s.innerHTML=`<button onclick="clampForce()">Fuerza de cierre</button>
-    <button onclick="injModule()">Módulo inyección <span class="pro-pill">PRO</span></button>
-    <button onclick="fillTime()">Tiempo llenado <span class="pro-pill">PRO</span></button>
-    <button onclick="shotVolume()">Volumen disparo <span class="pro-pill">PRO</span></button>
-    <button onclick="ldRatio()">Relación L/D <span class="pro-pill">PRO</span></button>`;
+    <button onclick="injModule()">Módulo inyección</button>
+    <button onclick="fillTime()">Tiempo llenado</button>
+    <button onclick="shotVolume()">Volumen disparo</button>
+    <button onclick="ldRatio()">Relación L/D</button>`;
   }
   if(menu==='hidraulica'){
     s.innerHTML=`<button onclick="force()">Fuerza cilindro</button>
@@ -203,13 +188,13 @@ function showMenu(menu){
     <button onclick="flow()">Caudal bomba</button>`;
   }
   if(menu==='neumatica'){
-    s.innerHTML=`<button onclick="valve32Sim()">Válvula 3/2 <span class="pro-pill">PRO</span></button>
-    <button onclick="valve52Sim()">Válvula 5/2 <span class="pro-pill">PRO</span></button>
-    <button onclick="simpleEffectSim()">Cilindro simple efecto <span class="pro-pill">PRO</span></button>
-    <button onclick="doubleEffectSim()">Cilindro doble efecto <span class="pro-pill">PRO</span></button>
-    <button onclick="pneuCircuit()">Circuito completo <span class="pro-pill">PRO</span></button>
+    s.innerHTML=`<button onclick="valve32Sim()">Válvula 3/2</button>
+    <button onclick="valve52Sim()">Válvula 5/2</button>
+    <button onclick="simpleEffectSim()">Cilindro simple efecto</button>
+    <button onclick="doubleEffectSim()">Cilindro doble efecto</button>
+    <button onclick="pneuCircuit()">Circuito completo</button>
     <button onclick="pneuDiag()">Diagnóstico neumático</button>
-    <button onclick="openPro()">Consumo aire <span class="pro-pill">PRO</span></button>`;
+    <button onclick="airConsumption()">Consumo aire</button>`;
   }
   if(menu==='consultor'){
     s.innerHTML=`<button onclick="consultor()">${T[lang].con}</button>`;
@@ -223,17 +208,21 @@ function calcMotor(){ let kw=safe('kw'),v=safe('v'); if(isNaN(kw)||isNaN(v)){doc
 function cable(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Cable trifásico':'Three-phase cable'}</h3><input id="w" placeholder="${lang==='es'?'Potencia W':'Power W'}"><input id="v2" placeholder="${lang==='es'?'Voltaje V':'Voltage V'}"><input id="fp" placeholder="${lang==='es'?'Factor de potencia':'Power factor'}"><br><button class="calcbtn" onclick="calcCable()">${lang==='es'?'Calcular':'Calculate'}</button><div id="r5" class="result"></div><div class="note">${lang==='es'?'Tabla rápida orientativa: 1.5 mm² ≈ 10 A · 2.5 mm² ≈ 16 A · 4 mm² ≈ 25 A · 6 mm² ≈ 32 A · 10 mm² ≈ 50 A':'Quick guide: 1.5 mm² ≈ 10 A · 2.5 mm² ≈ 16 A · 4 mm² ≈ 25 A · 6 mm² ≈ 32 A · 10 mm² ≈ 50 A'}</div></div>`; }
 function calcCable(){ let w=safe('w'),v=safe('v2'),fp=safe('fp'); if(isNaN(w)||isNaN(v)||isNaN(fp)){document.getElementById('r5').innerText=lang==='es'?'Completá los valores':'Complete the values';return;} document.getElementById('r5').innerHTML=`${lang==='es'?'Corriente':'Current'} ≈ ${(w/(1.732*v*fp)).toFixed(2)} A`; }
 function motorDiag(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Diagnóstico motor trifásico':'Three-phase motor diagnosis'}</h3><div class="guide-step"><strong>${lang==='es'?'1️⃣ Sacar puentes':'1️⃣ Remove links'}</strong>${lang==='es'?'Quitar chapas o puentes para medir cada devanado por separado.':'Remove all links to measure each winding separately.'}</div><div class="guide-step"><strong>${lang==='es'?'2️⃣ Encontrar los tres pares de bobina':'2️⃣ Find the three winding pairs'}</strong>${lang==='es'?'Con continuidad/ohmios, encontrar los 3 pares que tienen continuidad. Ejemplo: 1-4, 2-5 y 3-6.':'Using continuity/ohms, identify the 3 terminal pairs with continuity. Example: 1-4, 2-5 and 3-6.'}</div><div class="guide-step"><strong>${lang==='es'?'3️⃣ Comparar resistencias':'3️⃣ Compare resistances'}</strong>${lang==='es'?'Las resistencias deben ser similares. Diferencia máxima recomendada ±10 %.':'Resistances should be similar. Recommended maximum difference ±10%.'}</div><div class="guide-step"><strong>${lang==='es'?'4️⃣ Megger 500 V borne a carcasa':'4️⃣ 500 V megger terminal to frame'}</strong>${lang==='es'?'Medir cada borne a carcasa.':'Measure each terminal to frame/ground.'}</div><div class="guide-step"><strong>${lang==='es'?'5️⃣ Verificar continuidad entre bobinas distintas':'5️⃣ Check continuity between different windings'}</strong>${lang==='es'?'No debe haber continuidad entre pares distintos.':'There should be no continuity between different winding pairs.'}</div></div>`; }
+function earthCable(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Conductor de protección a tierra':'Protective earth conductor'}</h3><input id="phaseSection" placeholder="${lang==='es'?'Sección conductor de fase mm²':'Phase conductor section mm²'}"><br><button class="calcbtn" onclick="calcEarthCable()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rearth" class="result"></div><div class="note">${lang==='es'?'Criterio IEC orientativo para conductores del mismo material. Verificar la reglamentación local y las condiciones de instalación.':'IEC guidance for conductors of the same material. Verify local regulations and installation conditions.'}</div></div>`; }
+function calcEarthCable(){ const s=safe('phaseSection'); if(isNaN(s)||s<=0){document.getElementById('rearth').innerText=lang==='es'?'Ingresá una sección válida':'Enter a valid section';return;} const pe=s<=16?s:(s<=35?16:s/2); document.getElementById('rearth').innerHTML=`${lang==='es'?'Sección mínima orientativa PE':'Suggested minimum PE section'} ≈ ${pe.toFixed(pe%1?1:0)} mm²`; }
+function voltageDrop(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Caída de tensión trifásica':'Three-phase voltage drop'}</h3><input id="vdCurrent" placeholder="${lang==='es'?'Corriente A':'Current A'}"><input id="vdLength" placeholder="${lang==='es'?'Longitud de línea m':'Line length m'}"><input id="vdSection" placeholder="${lang==='es'?'Sección cobre mm²':'Copper section mm²'}"><input id="vdVoltage" placeholder="${lang==='es'?'Tensión de línea V':'Line voltage V'}"><br><button class="calcbtn" onclick="calcVoltageDrop()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rvd" class="result"></div><div class="note">${lang==='es'?'Cálculo resistivo orientativo para cobre a 20 °C, sin reactancia.':'Resistive guidance calculation for copper at 20 °C, without reactance.'}</div></div>`; }
+function calcVoltageDrop(){ const i=safe('vdCurrent'),l=safe('vdLength'),s=safe('vdSection'),v=safe('vdVoltage'); if([i,l,s,v].some(x=>isNaN(x)||x<=0)){document.getElementById('rvd').innerText=lang==='es'?'Completá los valores':'Complete the values';return;} const drop=1.732*i*0.0175*l/s, pct=drop*100/v; document.getElementById('rvd').innerHTML=`${lang==='es'?'Caída estimada':'Estimated drop'} ≈ ${drop.toFixed(2)} V<br>${pct.toFixed(2)} %`; }
 
 /* INYECCIÓN */
 function clampForce(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Fuerza de cierre':'Clamp force'}</h3><input id="ap" placeholder="${lang==='es'?'Área proyectada cm²':'Projected area cm²'}"><input id="pc" placeholder="${lang==='es'?'Presión cavidad kgf/cm²':'Cavity pressure kgf/cm²'}"><br><button class="calcbtn" onclick="calcClamp()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rcf" class="result"></div><div class="note">${lang==='es'?'Incluye 20 % de seguridad. Referencias típicas: PP/PE 300–500 kgf/cm² · ABS 400–600 · PC/PA 600–800':'Includes 20% safety margin. Typical references: PP/PE 300–500 kgf/cm² · ABS 400–600 · PC/PA 600–800'}</div></div>`; }
 function calcClamp(){ let ap=safe('ap'),pc=safe('pc'); if(isNaN(ap)||isNaN(pc)){document.getElementById('rcf').innerText=lang==='es'?'Completá los valores':'Complete the values';return;} let kgf=ap*pc*1.2, ton=kgf/1000; document.getElementById('rcf').innerHTML=`${lang==='es'?'Fuerza requerida':'Required force'} ≈ ${kgf.toFixed(0)} kgf<br>≈ ${ton.toFixed(2)} ${lang==='es'?'toneladas':'tons'}`; }
 function injModule(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Módulo de inyección':'Injection module'}</h3><input id="di" placeholder="${lang==='es'?'Diámetro cilindro mm':'Cylinder diameter mm'}"><input id="dh" placeholder="${lang==='es'?'Diámetro husillo mm':'Screw diameter mm'}"><input id="pb" placeholder="${lang==='es'?'Presión bar':'Pressure bar'}"><input id="do" placeholder="${lang==='es'?'Diámetro orificio pico mm':'Nozzle orifice diameter mm'}"><br><button class="calcbtn" onclick="calcInj()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rinj" class="result"></div></div>`; }
 function calcInj(){ let di=safe('di'),dh=safe('dh'),pb=safe('pb'),dof=safe('do'); if([di,dh,pb,dof].some(v=>isNaN(v))){document.getElementById('rinj').innerText=lang==='es'?'Completá los valores':'Complete the values';return;} let areaC=0.7854*di*di, areaH=0.7854*dh*dh, rel=areaC/areaH, pEsp=pb*rel, areaPico=0.7854*dof*dof, indice=areaH/areaPico; document.getElementById('rinj').innerHTML=`${lang==='es'?'Relación área cilindro/husillo':'Cylinder/screw area ratio'} ≈ ${rel.toFixed(2)}<br>${lang==='es'?'Presión específica aprox.':'Approx. specific pressure'} ≈ ${pEsp.toFixed(0)} bar<br>${lang==='es'?'Índice de salida por pico':'Nozzle output index'} ≈ ${indice.toFixed(2)}`; }
-function fillTime(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Tiempo de llenado':'Fill time'} <span class="pro-pill">PRO</span></h3><input id="vp" placeholder="${lang==='es'?'Volumen pieza cm³':'Part volume cm³'}"><input id="ca" placeholder="${lang==='es'?'Caudal inyección cm³/s':'Injection flow cm³/s'}"><br><button class="calcbtn" onclick="calcFill()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rfill" class="result"></div><div class="note">${lang==='es'?'Referencia: pared fina 0.2–0.5 s · pieza media 0.5–1.5 s · pieza grande 1.5–3 s':'Reference: thin wall 0.2–0.5 s · medium part 0.5–1.5 s · large part 1.5–3 s'}</div></div>`; }
+function fillTime(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Tiempo de llenado':'Fill time'}</h3><input id="vp" placeholder="${lang==='es'?'Volumen pieza cm³':'Part volume cm³'}"><input id="ca" placeholder="${lang==='es'?'Caudal inyección cm³/s':'Injection flow cm³/s'}"><br><button class="calcbtn" onclick="calcFill()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rfill" class="result"></div><div class="note">${lang==='es'?'Referencia: pared fina 0.2–0.5 s · pieza media 0.5–1.5 s · pieza grande 1.5–3 s':'Reference: thin wall 0.2–0.5 s · medium part 0.5–1.5 s · large part 1.5–3 s'}</div></div>`; }
 function calcFill(){ let vp=safe('vp'),ca=safe('ca'); if(isNaN(vp)||isNaN(ca)||ca===0){document.getElementById('rfill').innerText=lang==='es'?'Completá los valores':'Complete the values';return;} document.getElementById('rfill').innerHTML=`${lang==='es'?'Tiempo de llenado':'Fill time'} ≈ ${(vp/ca).toFixed(2)} s`; }
-function shotVolume(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Volumen de disparo':'Shot volume'} <span class="pro-pill">PRO</span></h3><input id="dh2" placeholder="${lang==='es'?'Diámetro husillo mm':'Screw diameter mm'}"><input id="carr" placeholder="${lang==='es'?'Carrera husillo mm':'Screw stroke mm'}"><br><button class="calcbtn" onclick="calcShot()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rshot" class="result"></div><div class="note">${lang==='es'?'Recomendación: la pieza debería ocupar entre 30 % y 70 % del volumen útil del husillo.':'Recommendation: part volume should use 30% to 70% of useful screw volume.'}</div></div>`; }
+function shotVolume(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Volumen de disparo':'Shot volume'}</h3><input id="dh2" placeholder="${lang==='es'?'Diámetro husillo mm':'Screw diameter mm'}"><input id="carr" placeholder="${lang==='es'?'Carrera husillo mm':'Screw stroke mm'}"><br><button class="calcbtn" onclick="calcShot()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rshot" class="result"></div><div class="note">${lang==='es'?'Recomendación: la pieza debería ocupar entre 30 % y 70 % del volumen útil del husillo.':'Recommendation: part volume should use 30% to 70% of useful screw volume.'}</div></div>`; }
 function calcShot(){ let dh=safe('dh2'),carr=safe('carr'); if(isNaN(dh)||isNaN(carr)){document.getElementById('rshot').innerText=lang==='es'?'Completá los valores':'Complete the values';return;} let vol=0.7854*dh*dh*carr/1000; document.getElementById('rshot').innerHTML=`${lang==='es'?'Volumen de disparo':'Shot volume'} ≈ ${vol.toFixed(2)} cm³`; }
-function ldRatio(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Relación L/D husillo':'Screw L/D ratio'} <span class="pro-pill">PRO</span></h3><input id="lh" placeholder="${lang==='es'?'Longitud husillo mm':'Screw length mm'}"><input id="dh3" placeholder="${lang==='es'?'Diámetro husillo mm':'Screw diameter mm'}"><br><button class="calcbtn" onclick="calcLD()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rld" class="result"></div><div class="note">${lang==='es'?'Valores orientativos: PP 20–24 · ABS 22–24 · PC 24–26 · PA 24–26':'Guide values: PP 20–24 · ABS 22–24 · PC 24–26 · PA 24–26'}</div></div>`; }
+function ldRatio(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Relación L/D husillo':'Screw L/D ratio'}</h3><input id="lh" placeholder="${lang==='es'?'Longitud husillo mm':'Screw length mm'}"><input id="dh3" placeholder="${lang==='es'?'Diámetro husillo mm':'Screw diameter mm'}"><br><button class="calcbtn" onclick="calcLD()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rld" class="result"></div><div class="note">${lang==='es'?'Valores orientativos: PP 20–24 · ABS 22–24 · PC 24–26 · PA 24–26':'Guide values: PP 20–24 · ABS 22–24 · PC 24–26 · PA 24–26'}</div></div>`; }
 function calcLD(){ let lh=safe('lh'),dh=safe('dh3'); if(isNaN(lh)||isNaN(dh)||dh===0){document.getElementById('rld').innerText=lang==='es'?'Completá los valores':'Complete the values';return;} document.getElementById('rld').innerHTML=`${lang==='es'?'Relación L/D':'L/D ratio'} ≈ ${(lh/dh).toFixed(2)}`; }
 
 /* HIDRÁULICA */
@@ -248,7 +237,7 @@ function calcFlow(){ let cc=safe('cc'),rpm=safe('rpm'); if(isNaN(cc)||isNaN(rpm)
 function valve32Sim(){
   document.getElementById('content').innerHTML = `
   <div class="card">
-    <h3>Válvula 3/2 <span class="pro-pill">PRO</span></h3>
+    <h3>Válvula 3/2</h3>
     <div class="note">${lang==='es'?'Se resalta en verde el cuadro activo.':'Active box highlighted in green.'}</div>
     <div class="schematic-card">
       <div class="scheme-wrap">
@@ -274,7 +263,7 @@ function set32(mode){ const a=document.getElementById('box32reposo'), b=document
 function valve52Sim(){
   document.getElementById('content').innerHTML = `
   <div class="card">
-    <h3>Válvula 5/2 <span class="pro-pill">PRO</span></h3>
+    <h3>Válvula 5/2</h3>
     <div class="schematic-card">
       <div class="scheme-wrap">
         <div id="box52p1" class="scheme-box scheme-active">
@@ -299,7 +288,7 @@ function set52(mode){ const a=document.getElementById('box52p1'), b=document.get
 function simpleEffectSim(){
   document.getElementById('content').innerHTML = `
   <div class="card">
-    <h3>${lang==='es'?'Cilindro simple efecto':'Single-acting cylinder'} <span class="pro-pill">PRO</span></h3>
+    <h3>${lang==='es'?'Cilindro simple efecto':'Single-acting cylinder'}</h3>
     <div class="result">${lang==='es'?'Reposo: retraído por resorte. Actuado: P → A y el vástago avanza.':'Rest: spring return. Actuated: P → A and rod extends.'}</div>
     <div class="cyl"><div id="sa" class="cyl-ch-a" style="width:32%"></div><div id="sb" class="cyl-ch-b" style="width:68%"></div><div id="srod" class="cyl-rod" style="left:10%"><div class="cyl-piston"></div></div></div>
     <button class="simbtn" onclick="simpleSet(0)">${lang==='es'?'Reposo':'Rest'}</button>
@@ -311,7 +300,7 @@ function simpleSet(v){ let rod=document.getElementById('srod'), a=document.getEl
 function doubleEffectSim(){
   document.getElementById('content').innerHTML = `
   <div class="card">
-    <h3>${lang==='es'?'Cilindro doble efecto':'Double-acting cylinder'} <span class="pro-pill">PRO</span></h3>
+    <h3>${lang==='es'?'Cilindro doble efecto':'Double-acting cylinder'}</h3>
     <div id="dstate" class="result">${lang==='es'?'Posición 1: cilindro avanza':'Position 1: cylinder extends'}</div>
     <div class="cyl"><div id="da" class="cyl-ch-a" style="width:68%"></div><div id="db" class="cyl-ch-b" style="width:32%"></div><div id="drod" class="cyl-rod" style="left:36%"><div class="cyl-piston"></div></div></div>
     <button class="simbtn" onclick="doubleSet(1)">${lang==='es'?'Posición 1':'Position 1'}</button>
@@ -323,7 +312,7 @@ function doubleSet(v){ let rod=document.getElementById('drod'), a=document.getEl
 function pneuCircuit(){
   document.getElementById('content').innerHTML = `
   <div class="card">
-    <h3>${lang==='es'?'Circuito neumático completo':'Complete pneumatic circuit'} <span class="pro-pill">PRO</span></h3>
+    <h3>${lang==='es'?'Circuito neumático completo':'Complete pneumatic circuit'}</h3>
     <div id="ccstate" class="result">${lang==='es'?'Compresor → 5/2 → cilindro doble efecto. Posición 1 activa.':'Compressor → 5/2 → double-acting cylinder. Position 1 active.'}</div>
     <div class="cyl"><div id="ca" class="cyl-ch-a" style="width:68%"></div><div id="cb" class="cyl-ch-b" style="width:32%"></div><div id="crod" class="cyl-rod" style="left:36%"><div class="cyl-piston"></div></div></div>
     <button class="simbtn" onclick="circuitSet(1)">${lang==='es'?'Posición 1':'Position 1'}</button>
@@ -333,6 +322,8 @@ function pneuCircuit(){
 function circuitSet(v){ let rod=document.getElementById('crod'), a=document.getElementById('ca'), b=document.getElementById('cb'), st=document.getElementById('ccstate'); if(v===1){rod.style.left='36%';a.style.width='68%';b.style.width='32%';st.innerHTML=lang==='es'?'Posición 1: P → A · B descarga · cilindro avanza':'Position 1: P → A · B exhaust · cylinder extends';} else {rod.style.left='10%';a.style.width='32%';b.style.width='68%';st.innerHTML=lang==='es'?'Posición 2: P → B · A descarga · cilindro retrocede':'Position 2: P → B · A exhaust · cylinder retracts';} }
 
 function pneuDiag(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Diagnóstico neumático':'Pneumatic diagnosis'}</h3><div class="guide-step">${lang==='es'?'Si el cilindro no avanza: revisar presión, caudal, válvula trabada y fugas.':'If the cylinder does not move: check pressure, flow, stuck valve and leaks.'}</div><div class="guide-step">${lang==='es'?'Si se queda a mitad: revisar regulación, rozamiento y presión insuficiente.':'If it stops halfway: check regulation, friction and insufficient pressure.'}</div><div class="guide-step">${lang==='es'?'Si golpea al final: revisar amortiguación y caudal.':'If it hits at end of stroke: check cushioning and flow.'}</div><div class="guide-step">${lang==='es'?'Presión típica de trabajo: 6 a 8 bar.':'Typical working pressure: 6 to 8 bar.'}</div></div>`; }
+function airConsumption(){ document.getElementById('content').innerHTML=`<div class="card"><h3>${lang==='es'?'Consumo de aire del cilindro':'Cylinder air consumption'}</h3><input id="airDiameter" placeholder="${lang==='es'?'Diámetro cilindro mm':'Cylinder diameter mm'}"><input id="airRod" placeholder="${lang==='es'?'Diámetro vástago mm':'Rod diameter mm'}"><input id="airStroke" placeholder="${lang==='es'?'Carrera mm':'Stroke mm'}"><input id="airPressure" placeholder="${lang==='es'?'Presión de trabajo bar':'Working pressure bar'}"><input id="airCycles" placeholder="${lang==='es'?'Ciclos por minuto':'Cycles per minute'}"><br><button class="calcbtn" onclick="calcAirConsumption()">${lang==='es'?'Calcular':'Calculate'}</button><div id="rair" class="result"></div><div class="note">${lang==='es'?'Estimación de aire libre para un cilindro de doble efecto.':'Free-air estimate for a double-acting cylinder.'}</div></div>`; }
+function calcAirConsumption(){ const d=safe('airDiameter'),r=safe('airRod'),stroke=safe('airStroke'),p=safe('airPressure'),cycles=safe('airCycles'); if([d,r,stroke,p,cycles].some(x=>isNaN(x)||x<0)||d<=0||stroke<=0||r>=d){document.getElementById('rair').innerText=lang==='es'?'Completá valores válidos':'Enter valid values';return;} const extend=0.7854*d*d*stroke/1000000, retract=0.7854*(d*d-r*r)*stroke/1000000, perCycle=(extend+retract)*(p+1), perMinute=perCycle*cycles; document.getElementById('rair').innerHTML=`${lang==='es'?'Consumo por ciclo':'Consumption per cycle'} ≈ ${perCycle.toFixed(3)} NL<br>${lang==='es'?'Consumo por minuto':'Consumption per minute'} ≈ ${perMinute.toFixed(2)} NL/min`; }
 
 /* CONSULTOR */
 function consultor(){
@@ -390,12 +381,11 @@ applyLang();
 <script>
 if ('serviceWorker' in navigator) {
   window.addEventListener('load', function () {
-    navigator.serviceWorker.register('./service-worker.js?v=imt-20260316-01').catch(function (err) {
+    navigator.serviceWorker.register('./service-worker.js?v=imt-20260827-01').catch(function (err) {
       console.log('SW registration failed:', err);
     });
   });
 }
 </script>
-
 </body>
 </html>
