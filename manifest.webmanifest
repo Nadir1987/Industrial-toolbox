@@ -3,7 +3,7 @@
   "short_name": "IM Toolbox",
   "description": "Technical tools for industrial maintenance, hydraulics, pneumatics, electrical diagnosis and plastics injection.",
   "id": "/industrial-maintenance-toolbox-fresh/",
-  "start_url": "./?v=imt-20260316-01",
+  "start_url": "./?v=imt-20260827-01",
   "scope": "./",
   "display": "standalone",
   "background_color": "#0f1b2d",
